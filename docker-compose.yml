@@ -1,0 +1,21 @@
+version: "3.9"
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: transptech
+      POSTGRES_USER: transptech
+      POSTGRES_PASSWORD: transptech
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "8025:8025"  # UI
+      - "1025:1025"  # SMTP
+
+volumes:
+  pgdata:
